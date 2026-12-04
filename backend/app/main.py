@@ -7,7 +7,15 @@ from app.services import (amendments, citations, conflicts, extraction, obligati
 
 from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI(title="LexForge")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "https://lexforge-rho.vercel.app"
+    ],
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
 _conn = None
 
 def conn():
